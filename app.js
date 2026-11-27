@@ -8,7 +8,8 @@ let current, accrued = 0, wheelTime = 0, locked = false, opener;
 let transitionCount = 0, transitioning = false, resetTimer, completionTimer;
 const wheelThreshold = 480;
 const oldSteps = {
- lake: 'site-project', 'qgis-plugin': 'qgis', 'qgis-client': 'qgis',
+ lake: 'qgis', 'site-project': 'qgis', 'qgis-plugin': 'qgis', 'qgis-client': 'qgis',
+ 'model-check': 'lu-dattilo',
  heights: 'terrain-transfer', revit: 'lu-dattilo',
  'revit-client': 'lu-dattilo', detail: 'landscape'
 };
@@ -27,10 +28,9 @@ function art(s){
   return s.fullImage ? '<a class="fullImage" target="_blank" rel="noopener" href="'+imagePath(s.image)+'" aria-label="Открыть изображение целиком">'+image+'</a>' : image;
  }
  switch(s.art){
- case 'flow': return '<div class="diagram"><b>Codex</b><span>↕ MCP</span><b>QGIS / Revit</b></div>';
+ case 'flow': return '<dl class="toolRoles"><dt>'+link('codex')+'</dt><dd>Даём задание</dd><dt>'+link('qgis')+'</dt><dd>Берём берег и высоты</dd><dt>'+link('revit')+'</dt><dd>Собираем модель</dd></dl>';
  case 'prompt': return '<div class="promptCard"><span class="eyebrow">Запрос в Codex</span><p>'+s.sample+'</p><button class="copyPrompt">Скопировать запрос</button><span class="copyStatus" role="status"></span></div>';
- case 'coordinates': return '<div class="diagram coordinateDiagram"><b>Координаты карты</b><span>UTM · метры</span><b>Привязка к Revit</b><span>Точка съёмки · единицы · высоты</span></div>';
- case 'checks': return '<div class="checkWords"><span>Положение</span><span>Высота</span><span>Масштаб</span></div>';
+ case 'checks': return '<table class="heightCheck" aria-label="Высоты одних и тех же точек"><thead><tr><th scope="col">Точка</th><th scope="col">QGIS, м</th><th scope="col">Revit, м</th></tr></thead><tbody><tr><th scope="row">1</th><td>2,665</td><td>2,665</td></tr><tr><th scope="row">2</th><td>5,723</td><td>5,723</td></tr><tr><th scope="row">3</th><td>5,957</td><td>5,957</td></tr></tbody></table>';
  case 'pair': return '<div class="pair"><img alt="Белая модель" src="'+imagePath('model')+'"><img alt="Снимок местности" src="'+imagePath('satellite')+'"></div>';
  case 'states': return '<div class="stateExample"><div class="stateTabs" role="group" aria-label="Состояние территории"><button data-state="existing-state.png" aria-pressed="true">Исходное состояние</button><button data-state="renewed-state.png" aria-pressed="false">После благоустройства</button></div><a class="stateImage" target="_blank" rel="noopener" href="'+imagePath('existing-state.png')+'" aria-label="Открыть изображение целиком"><img src="'+imagePath('existing-state.png')+'" alt="Исходное состояние территории"></a></div>';
  }
@@ -133,7 +133,10 @@ function showPanel(files){
  document.querySelector('#panelTitle').textContent=files?'Материалы':'Содержание';
  const panel=document.querySelector('#panelBody');
  if(files){
-  panel.innerHTML='<h3>Учебные материалы</h3>'+link('kit')+link('lesson')+'<p class="fileNote">Новый учебный проект Мурманска готовится. Для урока 21 нужен доступ к курсу автора.</p><h3>Программы и плагины</h3>'+['leo','qgis','qplug','qhelp','rplug','rhelp','node'].map(link).join('');
+  panel.innerHTML='<h3>Для работы с рельефом</h3><p class="fileNote">На показе используем Codex, QGIS 3.44 и Revit 2026. Для повторения понадобятся модель здания в Revit, контур участка и данные высот.</p>'+['codex','qgis','revit','map','heights'].map(link).join('')+
+   '<h3>Плагины для работы через Codex</h3><p class="fileNote">На демонстрационном ноутбуке оба плагина уже подключены. Для Revit нужен выпуск под ваш год программы.</p>'+['qplug','qhelp','rplug','rhelp'].map(link).join('')+
+   '<h3>Для визуализации</h3><p class="fileNote">В архиве два изображения для Leonardo.Ai — вид белой модели и спутниковый снимок.</p>'+link('kit')+link('leo')+
+   '<h3>Подробнее о рельефе</h3>'+link('lesson')+'<p class="fileNote">Для урока нужен доступ к курсу автора.</p>';
  }else{
   panel.innerHTML='<a href="#start">Выбор направления</a>'+routeNames.map(c=>'<h3 class="'+c+'">'+routes[c].name+'</h3>'+routes[c].steps.map(s=>'<a '+(current?.id===s.id?'aria-current="step"':'')+' href="#'+s.id+'">'+s.title+'</a>').join('')).join('');
  }
