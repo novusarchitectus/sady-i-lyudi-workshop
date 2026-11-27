@@ -1,0 +1,61 @@
+/* Compact navigation and a deliberate, user-driven step transition. */
+.side,.fileBtn{
+ width:38px;
+ height:auto;
+ min-height:0;
+ padding:14px 8px;
+ border-radius:20px;
+ font-size:15px;
+}
+.side{background:#e4ecf8;border-color:#b5c8e4}
+.fileBtn{background:#fae4e1;border-color:#e6bcb6}
+.side:hover{background:#d5e2f5}
+.fileBtn:hover{background:#f4d4ce}
+#paging,body[data-color=""] #paging{
+ display:flex;
+ gap:14px;
+ align-items:center;
+ bottom:20px;
+ right:7vw;
+}
+.scrollControl{display:grid;gap:6px;width:154px}
+.scrollLabel{font:12px Mono,monospace;color:#6b6861}
+.scrollMeter{height:6px;border-radius:6px;background:#e7e6e3;overflow:hidden}
+.scrollMeter i{
+ display:block;height:100%;width:100%;border-radius:inherit;
+ background:#dfa39a;transform:scaleX(var(--wheel));transform-origin:left;
+ transition:transform 130ms ease-out!important;
+}
+[data-color=blue] .scrollMeter i{background:#9db9e0}
+#paging button{font-size:14px;background:#fff}
+.step{animation:none}
+.stepLinks{display:flex;flex-wrap:wrap;gap:8px}
+.stepLinks .link{font-size:14px;padding:8px 12px}
+.promptCard{padding:28px;width:100%;text-align:left}
+.promptCard .eyebrow{font-size:12px;color:#69645d}
+.promptCard p{font:400 clamp(16px,1.2vw,20px)/1.48 Hoves;margin:15px 0 20px;max-width:none;overflow-wrap:anywhere}
+.copyPrompt{padding:9px 14px;border:1px solid #d5cfc4;border-radius:20px;background:#fff;font-size:14px}
+.copyPrompt:hover{background:#f6ece5}
+.copyStatus{display:block;min-height:18px;font-size:12px;margin-top:8px}
+.checkWords{display:grid;gap:20px;font:300 clamp(24px,3vw,45px) Hoves}
+.coordinateDiagram{padding:20px}
+.coordinateDiagram b{font-size:clamp(18px,2vw,30px)}
+.coordinateDiagram span{font-size:13px}
+.fullImage{position:absolute;inset:0;cursor:zoom-in}
+.stateExample{width:100%;display:flex;flex-direction:column;align-self:stretch}
+.stateTabs{display:flex;gap:5px;padding:10px;flex-wrap:wrap;justify-content:center}
+.stateTabs button{font-size:14px;padding:8px 10px;border-radius:20px}
+.stateTabs button[aria-pressed=true]{background:#dbe6f5}
+.stateImage{display:block;flex:1;min-height:240px;position:relative;cursor:zoom-in}
+.stateImage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.fileNote{font-size:14px;line-height:1.45;color:#67635c;padding:0 10px}
+@media(max-width:720px){
+ .side,.fileBtn{width:32px;font-size:13px;padding:12px 7px}
+ #paging,body[data-color=""] #paging{right:48px;bottom:12px;gap:10px}
+ .scrollControl{width:118px}
+ .scrollLabel{font-size:10px}
+ .promptCard{padding:20px}
+ .stepLinks .link{font-size:13px}
+ body:not([data-color=""]) .step{height:auto;min-height:100%;padding-bottom:90px}
+ .stateTabs button{font-size:12px}
+}
